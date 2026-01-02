@@ -1,0 +1,59 @@
+# UPOS Fine-tuning Configuration
+# Task: UD Yoruba YTB - Universal POS tagging
+# Model: distilmbert-yo-mlm → distilmbert-yo-mlm-upos
+
+seed: 42
+
+# Model
+model_name: "checkpoints/distilmbert-yo-mlm"  # Adapted backbone
+baseline_model_name: "distilbert/distilbert-base-multilingual-cased"  # For comparison
+output_dir: "checkpoints/distilmbert-yo-mlm-upos"
+baseline_output_dir: "checkpoints/distilmbert-baseline-upos"
+
+# Data
+data_dir: "data/ud_yoruba_ytb"
+max_seq_length: 128
+
+# UPOS label list (Universal Dependencies v2)
+label_list:
+  - "ADJ"
+  - "ADP"
+  - "ADV"
+  - "AUX"
+  - "CCONJ"
+  - "DET"
+  - "INTJ"
+  - "NOUN"
+  - "NUM"
+  - "PART"
+  - "PRON"
+  - "PROPN"
+  - "PUNCT"
+  - "SCONJ"
+  - "SYM"
+  - "VERB"
+  - "X"
+
+# Training
+num_train_epochs: 10
+learning_rate: 5.0e-5
+weight_decay: 0.01
+warmup_ratio: 0.1
+per_device_train_batch_size: 32
+per_device_eval_batch_size: 64
+
+# Optimization
+fp16: true
+dataloader_num_workers: 4
+
+# Logging & Saving
+logging_steps: 20
+eval_strategy: "epoch"
+save_strategy: "epoch"
+load_best_model_at_end: true
+metric_for_best_model: "accuracy"
+greater_is_better: true
+save_total_limit: 2
+
+# Early stopping
+early_stopping_patience: 3

@@ -1,0 +1,38 @@
+{
+  "source": "Universal Dependencies",
+  "treebank": "UD_Yoruba-YTB",
+  "language": "Yoruba (yo)",
+  "license": "CC BY-SA 4.0",
+  "url": "https://github.com/UniversalDependencies/UD_Yoruba-YTB",
+  "note": "Test-only treebank. Splits created deterministically using SHA1 hash.",
+  "split_ratios": {
+    "train": 0.7,
+    "dev": 0.15,
+    "test": 0.15
+  },
+  "splits": {
+    "train": 221,
+    "dev": 54,
+    "test": 42
+  },
+  "upos_tags": [
+    "ADJ",
+    "ADP",
+    "ADV",
+    "AUX",
+    "CCONJ",
+    "DET",
+    "INTJ",
+    "NOUN",
+    "NUM",
+    "PART",
+    "PRON",
+    "PROPN",
+    "PUNCT",
+    "SCONJ",
+    "SYM",
+    "VERB",
+    "X"
+  ],
+  "seed": 42
+}
